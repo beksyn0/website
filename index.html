@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SineVibe | Film & Dizi Rehberi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="logo">
+        <span class="logo-icon">🎬</span>
+        <span class="logo-text">Sine<span>Vibe</span></span>
+      </div>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Film, dizi veya yönetmen ara..." />
+      </div>
+      <div class="nav-actions">
+        <button id="randomBtn" class="btn btn-gold">🎲 Ne İzlesem?</button>
+        <button id="watchlistToggleBtn" class="btn btn-outline">
+          🔖 İzleme Listem (<span id="watchlistCount">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <span class="badge">HAFTANIN ÖNE ÇIKANI</span>
+      <h1>Yıldızlararası (Interstellar)</h1>
+      <p>İnsanlığın hayatta kalma mücadelesi için solucan deliğinden geçerek yeni yaşanabilir gezegenler arayan bir grup astronotun zaman ve sevgiyle sınanan destansı yolculuğu.</p>
+      <div class="hero-meta">
+        <span>⭐ 8.7 IMDb</span>
+        <span>📅 2014</span>
+        <span>⏱️ 169 dk</span>
+        <span>🎭 Bilim Kurgu, Dram</span>
+      </div>
+      <div class="hero-buttons">
+        <button class="btn btn-primary" onclick="openModal(1)">▶ İncele & Fragman</button>
+        <button class="btn btn-outline" onclick="toggleWatchlist(1)">+ Listeme Ekle</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container main-section">
+    <div class="filter-bar">
+      <div class="type-filters">
+        <button class="filter-btn active" data-type="all">Tümü</button>
+        <button class="filter-btn" data-type="film">Filmler</button>
+        <button class="filter-btn" data-type="dizi">Diziler</button>
+      </div>
+      <div class="genre-filters">
+        <select id="genreSelect">
+          <option value="all">Tüm Türler</option>
+          <option value="Bilim Kurgu">Bilim Kurgu</option>
+          <option value="Suç">Suç</option>
+          <option value="Dram">Dram</option>
+          <option value="Komedi">Komedi</option>
+          <option value="Animasyon">Animasyon</option>
+          <option value="Gizem">Gizem</option>
+        </select>
+        <select id="sortSelect">
+          <option value="rating">Puana Göre (Yüksek → Düşük)</option>
+          <option value="year">Yıla Göre (Yeni → Eski)</option>
+          <option value="title">İsme Göre (A → Z)</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="mediaGrid" class="media-grid"></div>
+  </main>
+
+  <!-- Detay Modalı -->
+  <div id="detailModal" class="modal hidden">
+    <div class="modal-backdrop" onclick="closeModal()"></div>
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- İzleme Listesi Çekmecesi -->
+  <aside id="watchlistDrawer" class="drawer hidden">
+    <div class="drawer-header">
+      <h2>🔖 İzleme Listem</h2>
+      <button id="closeDrawerBtn" class="close-icon">✕</button>
+    </div>
+    <div id="watchlistItems" class="drawer-body"></div>
+  </aside>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 SineVibe — Sinema ve Dizi Keşif Platformu</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
